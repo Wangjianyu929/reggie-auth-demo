@@ -9,8 +9,8 @@ import java.io.Serializable;
  *
  * 约定三个状态码：
  *   code = 200   登录成功
- *   code = 404   登录失败
- *   code = 500   未登录 / 登录已失效
+ *   code = 4001  登录失败（账号或密码错误）
+ *   code = 400   请求参数错误（例如用户名为空）
  */
 @Data
 public class Result<T> implements Serializable {
@@ -41,14 +41,14 @@ public class Result<T> implements Serializable {
 
     public static <T> Result<T> error(String msg) {
         Result<T> r = new Result<>();
-        r.code = 404;
+        r.code = 4001;
         r.msg = msg;
         return r;
     }
 
-    public static <T> Result<T> unauthorized(String msg) {
+    public static <T> Result<T> paramError(String msg) {
         Result<T> r = new Result<>();
-        r.code = 500;
+        r.code = 400;
         r.msg = msg;
         return r;
     }
