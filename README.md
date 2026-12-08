@@ -1,12 +1,15 @@
-# 瑞吉外卖 · 注册登录教学示例
+﻿# 瑞吉外卖 · 注册登录统一响应版
 
-Spring Boot 3 + MyBatis + MySQL + JWT + BCrypt 的注册登录示例，包含：
+Spring Boot 3 + MyBatis + MySQL + JWT + BCrypt 的注册登录示例，已完成统一响应改造：
 
-- 管理端账号密码登录
-- 用户端手机号 + 验证码登录，首次登录自动注册
+- `Result<T>` 统一返回 `{ code, msg, data }`
+- `ResultCode` 枚举定义状态码
+- `GlobalExceptionHandler` 统一处理业务异常、参数校验和系统异常
+- 正确登录返回 `code=200`
+- 错误密码返回 `code=4001`
+- 空用户名/参数校验失败返回 `code=400`
 - 验证码使用 `SecureRandom` 生成 6 位随机数，5 分钟有效，只打印到服务端日志
-- 登录失败限制：同一账号 5 分钟内失败 5 次锁定 5 分钟
-- JWT 管理端 / 用户端双密钥隔离
+- 同一账号 5 分钟内失败 5 次锁定 5 分钟
 
 ## 源码
 
