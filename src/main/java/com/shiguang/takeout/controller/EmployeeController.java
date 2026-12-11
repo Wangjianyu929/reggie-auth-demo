@@ -4,6 +4,8 @@ import com.shiguang.takeout.common.Result;
 import com.shiguang.takeout.entity.Employee;
 import com.shiguang.takeout.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -44,4 +46,19 @@ public class EmployeeController {
         return Result.success("账号创建成功", null);
     }
 
+    /**
+     * 按编号查询员工账号
+     *
+     * 请求示例：GET /admin/employee/3
+     * 这个接口不在拦截器白名单里，必须携带管理端令牌；
+     * 不带 token 时由 AdminTokenInterceptor 返回 code=401。
+     *
+     * 查询结果直接用 Result.success 包装：
+     *   - 编号存在：code=200，data 为员工信息（password 已被 Service 抹掉）
+     *   - 编号不存在：code=200，data=null，不抛 500
+     */
+    @GetMapping("/employee/{id}")
+    public Result<Employee> getById(@PathVariable("id") Long id) {
+        return Result.success(employeeService.getById(id));
+    }
 }
